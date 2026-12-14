@@ -28,8 +28,8 @@ STM32F103C8T6 (Cortex-M3, 64 KB flash, 20 KB RAM), 72 MHz from an 8 MHz crystal.
 
 ## How the triggering works
 
-The encoder gives `encoderPPR` pulses per revolution and the conveyor moves `dpr` millimetres per
-revolution. The firmware converts the camera spacing `camVision` (millimetres) into encoder pulses,
+The encoder gives `encoderPPR` pulses per revolution and the conveyor moves `dpr` centimetres per
+revolution. The firmware converts the camera spacing `camVision` (centimetres) into encoder pulses,
 `camVision * encoderPPR / dpr`, and pulses the trigger output each time that many pulses have
 passed. The main loop reads the camera's reply from USART1 and updates the count on the LCD. All
 four values are set from the menu and stored in flash; the increment key held down resets the count.
