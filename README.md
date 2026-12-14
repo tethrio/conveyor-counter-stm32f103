@@ -18,9 +18,9 @@ Near the end of the belt the compartments pass under a closed enclosure with its
 always sees the frame under the same lighting. After the end of the belt the objects fall into a
 large collector bin.
 
-![Diagram of the line: the cleated belt with objects in its compartments, the compartment sensor, the lit enclosure with the Cognex camera, the STM32 controller and the collector bin](docs/system.svg)
+![Animation of the line: objects drop from the feed into the belt compartments, the sensor signals each compartment, the camera in its lit enclosure counts the objects and the controller adds the count; the objects then fall into the collector bin](docs/system.gif)
 
-*Line diagram, not to scale.*
+*Illustration of the line, not to scale. `docs/make_gif.py` draws it.*
 
 A rotary encoder on the conveyor gives the belt position. The firmware converts the compartment length into
 encoder pulses and raises a camera trigger output once per compartment. The operator sets the
