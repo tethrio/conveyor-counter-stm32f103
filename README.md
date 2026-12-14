@@ -5,24 +5,26 @@ line.
 
 ## The system
 
-Fixed-size boxes travel on a conveyor belt, each carrying a number of objects. A sensor detects the
-start of each box and sends a signal to both the Cognex vision camera and this STM32 controller, so
-each box is one frame. The camera is pre-programmed to count the objects in the frame visually and
-sends the number to the controller over a serial link. The controller adds each box's count to a
-running total until it reaches the set count, and shows the count, the encoder position and the
-trigger interval on a 20x4 LCD.
+The conveyor belt has raised borders (cleats) at fixed spacing, which divide it into equal
+compartments. At the start of the belt, objects fall onto it at random, so each compartment carries
+a different number of them. A sensor detects the start of each compartment and sends a signal to
+both the Cognex vision camera and this STM32 controller, so each compartment is one frame. The
+camera is pre-programmed to count the objects in the frame visually and sends the number to the
+controller over a serial link. The controller adds each compartment's count to a running total
+until it reaches the set count, and shows the count, the encoder position and the trigger interval
+on a 20x4 LCD.
 
-At the end of the belt the boxes pass under a closed enclosure with its own lights, so the camera
+Near the end of the belt the compartments pass under a closed enclosure with its own lights, so the camera
 always sees the frame under the same lighting. After the end of the belt the objects fall into a
 large collector bin.
 
-![Diagram of the line: boxes on the belt, the box-start sensor, the lit enclosure with the Cognex camera, the STM32 controller and the collector bin](docs/system.svg)
+![Diagram of the line: the cleated belt with objects in its compartments, the compartment sensor, the lit enclosure with the Cognex camera, the STM32 controller and the collector bin](docs/system.svg)
 
 *Line diagram, not to scale.*
 
-A rotary encoder on the conveyor gives the belt position. The firmware converts the box length into
-encoder pulses and raises a camera trigger output once per box length. The operator sets the
-target count, the encoder resolution, the belt travel per revolution and the box length from the
+A rotary encoder on the conveyor gives the belt position. The firmware converts the compartment length into
+encoder pulses and raises a camera trigger output once per compartment. The operator sets the
+target count, the encoder resolution, the belt travel per revolution and the compartment length from the
 LCD menu with four keys; the settings are kept in internal flash.
 
 The project also contains a Modbus RTU master for RS-485 (read and write of coils and registers
@@ -40,7 +42,7 @@ STM32F103C8T6 (Cortex-M3, 64 KB flash, 20 KB RAM), 72 MHz from an 8 MHz crystal.
 | 20x4 HD44780 LCD, 4-bit | PB4 RS, PB5 RW, PB8 E, PB12 to PB15 D4 to D7 |
 | Keys: shift, select, enter, increment | PA4, PA5, PA6, PA7 |
 | Conveyor encoder | PA8 |
-| Box-start sensor input (falling-edge interrupt) | PA9 |
+| Compartment sensor input (falling-edge interrupt) | PA9 |
 | Camera trigger output | PB9 |
 | Camera serial link (count reply) | USART1 on PB6 TX, PB7 RX |
 | Modbus RTU master, RS-485 | USART3 on PB10 TX, PB11 RX; PB1 drives DE and /RE |
@@ -49,7 +51,7 @@ STM32F103C8T6 (Cortex-M3, 64 KB flash, 20 KB RAM), 72 MHz from an 8 MHz crystal.
 ## How the counting works in the firmware
 
 The encoder gives `encoderPPR` pulses per revolution and the belt moves `dpr` centimetres per
-revolution. The box length `camVision` (centimetres) becomes `camVision * encoderPPR / dpr`
+revolution. The compartment length `camVision` (centimetres) becomes `camVision * encoderPPR / dpr`
 encoder pulses. Each time that many pulses have passed, the firmware raises the camera trigger
 output and sets a flag. The main loop then reads the camera's reply from USART1, looks for
 `count=N`, and adds N to the total shown on the LCD, as long as the total is below the set count.

@@ -9,22 +9,18 @@
   <circle cx="58" cy="209" r="5" fill="#5b6573"/>
   <text x="20" y="282" fill="#333">Rotary encoder on the roller</text>
   <line x1="58" y1="226" x2="58" y2="268" stroke="#9aa3ad" stroke-dasharray="3 3"/>
-  <!-- boxes on belt -->
-  <g fill="#fff7e6" stroke="#b07d2a">
-    <rect x="110" y="160" width="90" height="40"/>
-    <rect x="230" y="160" width="90" height="40"/>
-    <rect x="350" y="160" width="90" height="40"/>
-  </g>
-  <g fill="#b07d2a">
-    <circle cx="128" cy="185" r="5"/><circle cx="150" cy="178" r="5"/><circle cx="175" cy="188" r="5"/>
-    <circle cx="250" cy="182" r="5"/><circle cx="280" cy="188" r="5"/><circle cx="300" cy="176" r="5"/><circle cx="268" cy="172" r="5"/>
-    <circle cx="372" cy="186" r="5"/><circle cx="400" cy="178" r="5"/>
-  </g>
-  <text x="110" y="150" fill="#333">Fixed-size boxes</text>
+  <!-- cleats on the belt make equal compartments -->
+  <rect x="100" y="186" width="4" height="14" fill="#5b6573"/><rect x="180" y="186" width="4" height="14" fill="#5b6573"/><rect x="260" y="186" width="4" height="14" fill="#5b6573"/><rect x="340" y="186" width="4" height="14" fill="#5b6573"/><rect x="420" y="186" width="4" height="14" fill="#5b6573"/><rect x="500" y="186" width="4" height="14" fill="#5b6573"/>
+  <g fill="#b07d2a"><circle cx="118" cy="194" r="5"/><circle cx="150" cy="194" r="5"/><circle cx="205" cy="194" r="5"/><circle cx="222" cy="194" r="5"/><circle cx="240" cy="194" r="5"/><circle cx="262" cy="194" r="5"/><circle cx="330" cy="194" r="5"/><circle cx="385" cy="194" r="5"/><circle cx="402" cy="194" r="5"/><circle cx="420" cy="194" r="5"/><circle cx="470" cy="194" r="5"/></g>
+  <text x="110" y="176" fill="#333">Compartments between cleats</text>
+  <!-- feed -->
+  <path d="M70 120 L110 120 L98 150 L82 150 Z" fill="#f4f6f8" stroke="#5b6573"/>
+  <circle cx="90" cy="168" r="5" fill="#b07d2a"/>
+  <text x="70" y="112" fill="#333">Feed</text>
   <!-- sensor -->
-  <rect x="215" y="118" width="12" height="22" fill="#2f6f9f"/>
-  <line x1="221" y1="140" x2="221" y2="158" stroke="#2f6f9f" stroke-dasharray="2 2"/>
-  <text x="236" y="134" fill="#2f6f9f">Box-start sensor</text>
+  <rect x="215" y="140" width="12" height="20" fill="#2f6f9f"/>
+  <line x1="221" y1="160" x2="221" y2="184" stroke="#2f6f9f" stroke-dasharray="2 2"/>
+  <text x="232" y="152" fill="#2f6f9f">Sensor</text>
   <!-- enclosure with camera -->
   <rect x="340" y="40" width="160" height="125" fill="none" stroke="#333" stroke-width="2"/>
   <text x="350" y="32" fill="#333">Closed box with lights</text>
@@ -42,11 +38,11 @@
   <text x="595" y="84" fill="#333">controller</text>
   <text x="595" y="104" fill="#333">LCD + 4 keys</text>
   <g stroke="#2f6f9f" fill="none" stroke-width="1.5">
-    <path d="M221 118 L221 20 L655 20 L655 40"/>
+    <path d="M221 140 L221 20 L655 20 L655 40"/>
     <path d="M420 20 L420 52" marker-end="url(#b)"/>
     <path d="M440 70 L580 70" marker-end="url(#b)"/>
   </g>
   <text x="508" y="84" fill="#2f6f9f">count=N</text>
-  <text x="300" y="15" fill="#2f6f9f">sensor signal to camera and controller</text>
+  <text x="270" y="15" fill="#2f6f9f">sensor signal to camera and controller</text>
   <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5b6573"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2f6f9f"/></marker></defs>
 </svg>
