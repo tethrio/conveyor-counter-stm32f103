@@ -20,7 +20,7 @@ large collector bin.
 
 ![Animation of the line: objects drop from the feed into the belt compartments, the sensor signals each compartment, the camera in its lit enclosure counts the objects and the controller adds the count; the objects then fall into the collector bin](docs/system.gif)
 
-*Illustration of the line, not to scale. `docs/make_gif.py` draws it.*
+*Illustration of the line, not to scale.*
 
 A rotary encoder on the conveyor gives the belt position. The firmware converts the compartment length into
 encoder pulses and raises a camera trigger output once per compartment. The operator sets the
