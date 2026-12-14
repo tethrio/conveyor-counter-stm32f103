@@ -12,6 +12,14 @@ sends the number to the controller over a serial link. The controller adds each 
 running total until it reaches the set count, and shows the count, the encoder position and the
 trigger interval on a 20x4 LCD.
 
+At the end of the belt the boxes pass under a closed enclosure with its own lights, so the camera
+always sees the frame under the same lighting. After the end of the belt the objects fall into a
+large collector bin.
+
+![Diagram of the line: boxes on the belt, the box-start sensor, the lit enclosure with the Cognex camera, the STM32 controller and the collector bin](docs/system.svg)
+
+*Line diagram, not to scale.*
+
 A rotary encoder on the conveyor gives the belt position. The firmware converts the box length into
 encoder pulses and raises a camera trigger output once per box length. The operator sets the
 target count, the encoder resolution, the belt travel per revolution and the box length from the

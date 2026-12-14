@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="760" height="330" fill="#ffffff"/>
+  <!-- conveyor -->
+  <rect x="40" y="200" width="500" height="18" rx="9" fill="#d9dde3" stroke="#5b6573"/>
+  <circle cx="58" cy="209" r="16" fill="#f4f6f8" stroke="#5b6573"/>
+  <circle cx="522" cy="209" r="16" fill="#f4f6f8" stroke="#5b6573"/>
+  <text x="40" y="245" fill="#333">Conveyor belt (direction of travel →)</text>
+  <!-- encoder -->
+  <circle cx="58" cy="209" r="5" fill="#5b6573"/>
+  <text x="20" y="282" fill="#333">Rotary encoder on the roller</text>
+  <line x1="58" y1="226" x2="58" y2="268" stroke="#9aa3ad" stroke-dasharray="3 3"/>
+  <!-- boxes on belt -->
+  <g fill="#fff7e6" stroke="#b07d2a">
+    <rect x="110" y="160" width="90" height="40"/>
+    <rect x="230" y="160" width="90" height="40"/>
+    <rect x="350" y="160" width="90" height="40"/>
+  </g>
+  <g fill="#b07d2a">
+    <circle cx="128" cy="185" r="5"/><circle cx="150" cy="178" r="5"/><circle cx="175" cy="188" r="5"/>
+    <circle cx="250" cy="182" r="5"/><circle cx="280" cy="188" r="5"/><circle cx="300" cy="176" r="5"/><circle cx="268" cy="172" r="5"/>
+    <circle cx="372" cy="186" r="5"/><circle cx="400" cy="178" r="5"/>
+  </g>
+  <text x="110" y="150" fill="#333">Fixed-size boxes</text>
+  <!-- sensor -->
+  <rect x="215" y="118" width="12" height="22" fill="#2f6f9f"/>
+  <line x1="221" y1="140" x2="221" y2="158" stroke="#2f6f9f" stroke-dasharray="2 2"/>
+  <text x="236" y="134" fill="#2f6f9f">Box-start sensor</text>
+  <!-- enclosure with camera -->
+  <rect x="340" y="40" width="160" height="125" fill="none" stroke="#333" stroke-width="2"/>
+  <text x="350" y="32" fill="#333">Closed box with lights</text>
+  <rect x="400" y="52" width="40" height="26" rx="3" fill="#333"/>
+  <circle cx="420" cy="84" r="7" fill="#333"/>
+  <text x="372" y="112" fill="#333">Cognex camera</text>
+  <g stroke="#e0a800" stroke-width="2"><line x1="352" y1="58" x2="370" y2="70"/><line x1="488" y1="58" x2="470" y2="70"/></g>
+  <!-- collector -->
+  <path d="M560 250 L560 315 L700 315 L700 250" fill="#eef1f4" stroke="#5b6573" stroke-width="2"/>
+  <text x="572" y="240" fill="#333">Collector bin</text>
+  <path d="M540 205 Q575 215 600 260" fill="none" stroke="#9aa3ad" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <!-- controller -->
+  <rect x="580" y="40" width="150" height="90" rx="6" fill="#f4f6f8" stroke="#5b6573"/>
+  <text x="595" y="64" fill="#333" font-weight="bold">STM32F103</text>
+  <text x="595" y="84" fill="#333">controller</text>
+  <text x="595" y="104" fill="#333">LCD + 4 keys</text>
+  <g stroke="#2f6f9f" fill="none" stroke-width="1.5">
+    <path d="M221 118 L221 20 L655 20 L655 40"/>
+    <path d="M420 20 L420 52" marker-end="url(#b)"/>
+    <path d="M440 70 L580 70" marker-end="url(#b)"/>
+  </g>
+  <text x="508" y="84" fill="#2f6f9f">count=N</text>
+  <text x="300" y="15" fill="#2f6f9f">sensor signal to camera and controller</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5b6573"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#2f6f9f"/></marker></defs>
+</svg>
