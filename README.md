@@ -1,12 +1,15 @@
 # Conveyor object counter on the STM32F103
 
-Firmware for a conveyor counting controller with camera triggering, written in 2019 for an
-industrial line and run on the production hardware. A rotary encoder on the conveyor measures
-travel, and every set distance the firmware pulses a trigger output to a vision camera, which
-reports back over a serial link. The operator sets the count and the encoder and camera parameters
-from a 20x4 LCD menu with four keys; the settings are kept in internal flash. The project also
-contains a Modbus RTU master for RS-485 (read and write of coils and registers with CRC checks),
-which this build does not call.
+Firmware for an industrial conveyor counting controller, written in 2019 and run on the production
+line. Objects travel on a conveyor belt past a Cognex vision camera. The controller divides the belt
+into windows of a set length, measured with a rotary encoder on the conveyor, and triggers the
+camera once per window. The camera counts the objects in that window and sends the number back over
+a serial link; the controller adds it to a running total until it reaches the set count. The
+operator sets the count, the encoder resolution, the belt travel per revolution and the window
+length from a 20x4 LCD menu with four keys; the settings are kept in internal flash.
+
+The project also contains a Modbus RTU master for RS-485 (read and write of coils and registers
+with CRC checks), which this build does not call.
 
 This is the original project with light changes for publication, listed below. It has not been run
 on hardware since those changes.
@@ -20,19 +23,20 @@ STM32F103C8T6 (Cortex-M3, 64 KB flash, 20 KB RAM), 72 MHz from an 8 MHz crystal.
 | 20x4 HD44780 LCD, 4-bit | PB4 RS, PB5 RW, PB8 E, PB12 to PB15 D4 to D7 |
 | Keys: shift, select, enter, increment | PA4, PA5, PA6, PA7 |
 | Conveyor encoder | PA8 |
-| Proximity sensor input (falling-edge interrupt) | PA9 |
+| Sensor input (falling-edge interrupt) | PA9 |
 | Camera trigger output | PB9 |
-| Camera serial link | USART1 on PB6 TX, PB7 RX |
+| Camera serial link (count reply) | USART1 on PB6 TX, PB7 RX |
 | Modbus RTU master, RS-485 | USART3 on PB10 TX, PB11 RX; PB1 drives DE and /RE |
 | Status LED | PC13 |
 
-## How the triggering works
+## How the counting works
 
-The encoder gives `encoderPPR` pulses per revolution and the conveyor moves `dpr` centimetres per
-revolution. The firmware converts the camera spacing `camVision` (centimetres) into encoder pulses,
-`camVision * encoderPPR / dpr`, and pulses the trigger output each time that many pulses have
-passed. The main loop reads the camera's reply from USART1 and updates the count on the LCD. All
-four values are set from the menu and stored in flash; the increment key held down resets the count.
+The encoder gives `encoderPPR` pulses per revolution and the belt moves `dpr` centimetres per
+revolution. The window length `camVision` (centimetres) becomes `camVision * encoderPPR / dpr`
+encoder pulses. Each time that many pulses have passed, the firmware raises the camera trigger
+output and sets a flag. The main loop then reads the camera's reply from USART1, looks for
+`count=N`, and adds N to the total shown on the LCD, as long as the total is below the set count.
+Holding the increment key resets the total.
 
 ## Build
 
