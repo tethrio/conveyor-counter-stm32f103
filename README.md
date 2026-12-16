@@ -85,3 +85,5 @@ builds the firmware on every change.
 The application code (`Src/main.c` user sections, `Src/modbusRTU_485.*`, `Src/lcd_hd44780.c`,
 `Inc/lcd_hd44780.h`) is MIT, see `LICENSE`. The STM32 HAL, CMSIS and CubeMX-generated parts keep
 the STMicroelectronics and Arm licences in their file headers.
+
+Follow Tethrio on [LinkedIn](https://www.linkedin.com/company/145337401/).
